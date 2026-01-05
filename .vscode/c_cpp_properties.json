@@ -1,0 +1,64 @@
+{
+  "configurations": [
+    {
+      "browse": {
+        "databaseFilename": "${default}",
+        "limitSymbolsToIncludedHeaders": false
+      },
+      "includePath": [
+        "/home/lj/ocs2_ws/devel/include/**",
+        "/opt/ros/noetic/include/**",
+        "/home/lj/ocs2_ws/src/ocs2/ocs2_sqp/hpipm_catkin/include/**",
+        "/home/lj/ocs2_ws/src/hpp-fcl/include/**",
+        "/home/lj/ocs2_ws/src/ocs2/ocs2_robotic_examples/ocs2_ballbot/include/**",
+        "/home/lj/ocs2_ws/src/ocs2/ocs2_mpcnet/ocs2_ballbot_mpcnet/include/**",
+        "/home/lj/ocs2_ws/src/ocs2/ocs2_robotic_examples/ocs2_ballbot_ros/include/**",
+        "/home/lj/ocs2_ws/src/ocs2/ocs2_robotic_examples/ocs2_cartpole/include/**",
+        "/home/lj/ocs2_ws/src/ocs2/ocs2_robotic_examples/ocs2_cartpole_ros/include/**",
+        "/home/lj/ocs2_ws/src/ocs2/ocs2_pinocchio/ocs2_centroidal_model/include/**",
+        "/home/lj/ocs2_ws/src/ocs2/ocs2_core/include/**",
+        "/home/lj/ocs2_ws/src/ocs2/ocs2_ddp/include/**",
+        "/home/lj/ocs2_ws/src/ocs2/ocs2_robotic_examples/ocs2_double_integrator/include/**",
+        "/home/lj/ocs2_ws/src/ocs2/ocs2_robotic_examples/ocs2_double_integrator_ros/include/**",
+        "/home/lj/ocs2_ws/src/ocs2/ocs2_frank_wolfe/include/**",
+        "/home/lj/ocs2_ws/src/ocs2/ocs2_ipm/include/**",
+        "/home/lj/ocs2_ws/src/ocs2/ocs2_robotic_examples/ocs2_legged_robot/include/**",
+        "/home/lj/ocs2_ws/src/ocs2/ocs2_mpcnet/ocs2_legged_robot_mpcnet/include/**",
+        "/home/lj/ocs2_ws/src/ocs2/ocs2_raisim/ocs2_legged_robot_raisim/include/**",
+        "/home/lj/ocs2_ws/src/ocs2/ocs2_robotic_examples/ocs2_legged_robot_ros/include/**",
+        "/home/lj/ocs2_ws/src/ocs2/ocs2_robotic_examples/ocs2_mobile_manipulator/include/**",
+        "/home/lj/ocs2_ws/src/ocs2/ocs2_robotic_examples/ocs2_mobile_manipulator_ros/include/**",
+        "/home/lj/ocs2_ws/src/ocs2/ocs2_mpc/include/**",
+        "/home/lj/ocs2_ws/src/ocs2/ocs2_mpcnet/ocs2_mpcnet_core/include/**",
+        "/home/lj/ocs2_ws/src/ocs2/ocs2_oc/include/**",
+        "/home/lj/ocs2_ws/src/ocs2/ocs2_ocs2/include/**",
+        "/home/lj/ocs2_ws/src/ocs2/ocs2_perceptive/include/**",
+        "/home/lj/ocs2_ws/src/ocs2/ocs2_pinocchio/ocs2_pinocchio_interface/include/**",
+        "/home/lj/ocs2_ws/src/ocs2/ocs2_python_interface/include/**",
+        "/home/lj/ocs2_ws/src/ocs2/ocs2_test_tools/ocs2_qp_solver/include/**",
+        "/home/lj/ocs2_ws/src/ocs2/ocs2_robotic_examples/ocs2_quadrotor/include/**",
+        "/home/lj/ocs2_ws/src/ocs2/ocs2_robotic_examples/ocs2_quadrotor_ros/include/**",
+        "/home/lj/ocs2_ws/src/ocs2/ocs2_raisim/ocs2_raisim_core/include/**",
+        "/home/lj/ocs2_ws/src/ocs2/ocs2_raisim/ocs2_raisim_ros/include/**",
+        "/home/lj/ocs2_ws/src/ocs2_robotic_assets/include/**",
+        "/home/lj/ocs2_ws/src/ocs2/ocs2_robotic_tools/include/**",
+        "/home/lj/ocs2_ws/src/ocs2/ocs2_ros_interfaces/include/**",
+        "/home/lj/ocs2_ws/src/ocs2/ocs2_pinocchio/ocs2_self_collision/include/**",
+        "/home/lj/ocs2_ws/src/ocs2/ocs2_pinocchio/ocs2_self_collision_visualization/include/**",
+        "/home/lj/ocs2_ws/src/ocs2/ocs2_slp/include/**",
+        "/home/lj/ocs2_ws/src/ocs2/ocs2_pinocchio/ocs2_sphere_approximation/include/**",
+        "/home/lj/ocs2_ws/src/ocs2/ocs2_sqp/ocs2_sqp/include/**",
+        "/home/lj/ocs2_ws/src/ocs2/ocs2_thirdparty/include/**",
+        "/usr/include/**",
+        "/home/lj/code/ur_payload_id_ws/src/identification_algorithm/include/**"
+
+      ],
+      "name": "ROS",
+      "intelliSenseMode": "gcc-x64",
+      "compilerPath": "/usr/bin/gcc",
+      "cStandard": "gnu11",
+      "cppStandard": "c++14"
+    }
+  ],
+  "version": 4
+}
