@@ -1,5 +1,6 @@
 #ifndef ALL_UTIL_H
 #define ALL_UTIL_H
+#include <ros/ros.h>
 #include <Eigen/Dense>
 #include <Eigen/Geometry>
 #include <vector>
@@ -11,8 +12,26 @@
 #include <geometry_msgs/WrenchStamped.h>
 
 using Pose =  Eigen::Isometry3d;
+using Vector6d = Eigen::Matrix<double, 6, 1>;
 
 // ****************************************工具函数*****************************************************
+
+/**
+ * @brief 负载参数结构体
+ * G 负载重量，L 负载在基座标系下XYZ3个方向上的分量
+ * U,V 基座标系安装的rx、ry的倾角
+ * mass_center 负载在六维力传感器下的质心
+ * zero_point 六维力传感器的零点
+ */
+struct IdentificationParam
+{
+    double G;
+    Eigen::Vector3d L;
+    double U,V;
+    Eigen::Vector3d mass_center;
+    Vector6d zero_point;
+};
+
 /**
  * @brief 打印Vetor向量
  * 
@@ -42,12 +61,12 @@ void PrintVector(const std::vector<double> &data,bool rad2anlge=false)
 }
 
 /**
- * @brief 位置+旋转矢量转为变换矩阵 目前位置单位使用mm
+ * @brief 位置+旋转矢量转为3D刚体变换即位姿 目前位置单位使用m
  * 
  * @param tcp_pose 
  * @return Pose 
  */
-Pose RotVec2RotMat(const std::vector<double> &tcp_pose)
+Pose RotVec2Pose(const std::vector<double> &tcp_pose)
 {
     Pose pose = Eigen::Isometry3d::Identity();
     pose.translation().x() = tcp_pose[0];
@@ -68,6 +87,33 @@ Pose RotVec2RotMat(const std::vector<double> &tcp_pose)
     }
 
     return pose;
+}
+
+/**
+ * @brief 旋转矢量转为旋转矩阵 
+ * 
+ * @param rx 
+ * @param ry 
+ * @param rz 
+ * @return Eigen::Matrix3d 
+ */
+Eigen::Matrix3d RotVec2RotMat(double rx, double ry, double rz)
+{   
+    Eigen::Matrix3d R;
+    Eigen::Vector3d r(rx,ry,rz);
+    double theta = r.norm();
+
+    if (theta > 1e-12)
+    {
+        Eigen::Vector3d axis = r / theta;
+        R = Eigen::AngleAxisd(theta, axis).toRotationMatrix();
+    }
+    else
+    {
+        R = Eigen::Matrix3d::Identity();
+    }
+
+    return R;
 }
 
 /**
@@ -98,6 +144,24 @@ Eigen::Vector3d RPY2RotVec(double roll,double pitch,double yaw,bool degree2rad=f
     // 旋转向量 = 角度 * 轴  即模长*单位向量
     return theta * axis; 
 }
+
+/**
+ * @brief 由向量计算其反对称矩阵，并扩充单位矩阵为6*6，对应公式5中的矩阵块
+ * 
+ * @param v 
+ * @return Eigen::MatrixXd 
+ */
+Eigen::MatrixXd MatTrans(const Eigen::Vector3d& v) {
+    Eigen::MatrixXd m(3,6);
+    m <<     0,  v.z(),  -v.y(),1.0, 0.0, 0.0,
+          -v.z(),     0, v.x(), 0.0, 1.0, 0.0,
+         v.y(),  -v.x(),     0.0 ,0.0, 0.0, 1.0;
+    return m;
+}
+
+
+
+
 
 // ****************************************工具类*****************************************************
 /**

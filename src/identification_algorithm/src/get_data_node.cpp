@@ -1,4 +1,4 @@
-#include <ros/ros.h>
+
 #include <ur_rtde/rtde_control_interface.h>
 #include <ur_rtde/rtde_receive_interface.h>
 #include "utils/all_util.h"
@@ -8,7 +8,7 @@ std::string folder_path;
 
 int main(int argc, char  **argv)
 {   
-    ros::init(argc,argv,"payload_identification");
+    ros::init(argc,argv,"get_data");
     ros::NodeHandle nh;
     Netft net_ft(nh);
     ros::AsyncSpinner spinner(1);

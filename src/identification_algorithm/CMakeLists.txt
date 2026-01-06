@@ -46,6 +46,9 @@ include_directories(
 add_executable(get_data_node src/get_data_node.cpp)
 target_link_libraries(get_data_node PRIVATE ${catkin_LIBRARIES} ur_rtde::rtde)
 
+add_executable(identification_node src/identification_node.cpp)
+target_link_libraries(identification_node ${catkin_LIBRARIES})
+
 #############
 ## Install ##
 #############
